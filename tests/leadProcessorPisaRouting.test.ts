@@ -458,10 +458,10 @@ describe("processInboundEmail AG-PISA routing", () => {
     expect(appended.map((row) => row.sheetTitle)).toEqual([
       "ALFREDO",
       "MARY",
+      "GIOVANNI",
       "ALFREDO",
       "MARY",
-      "ALFREDO",
-      "MARY",
+      "GIOVANNI",
     ]);
   });
 
@@ -673,10 +673,10 @@ describe("processInboundEmail AG-PISA routing", () => {
     expect(appended.map((row) => row.sheetTitle)).toEqual([
       "ALFREDO",
       "MARY",
+      "GIOVANNI",
       "ALFREDO",
       "MARY",
-      "ALFREDO",
-      "MARY",
+      "GIOVANNI",
     ]);
   });
 

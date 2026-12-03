@@ -134,7 +134,7 @@ const AGENCY_ZONE_BY_SHEET: Partial<Record<string, AgencyZone>> = {
 const POOL_CODES_BY_ZONE: Record<AgencyZone, string[]> = {
   pontedera: ["rebecca", "fausto", "elisabetta", "antonio"],
   livorno: ["matteo", "viviana", "massimiliano", "guido", "lisa"],
-  lucca: ["alfredo", "mary"],
+  lucca: ["alfredo", "mary", "giovanni"],
   pisa: ["massimo", "davide", "eros", "samuele", "giuseppe", "tommaso", "mattia", "stefania", "marco", "luigi", "morgan", "lazzeri"],
   viareggio: [],
 };
@@ -154,7 +154,7 @@ const AGENT_OWNER_ZONE_BY_CODE: Partial<Record<string, AgencyZone>> = {
   eros: "pisa",
   alfredo: "lucca",
   mary: "lucca",
-  // giovanni: "lucca", // FERIE GIOVANNI → v. suspendedAgents.ts
+  giovanni: "lucca",
   massimo: "pisa",
   davide: "pisa",
   samuele: "pisa",

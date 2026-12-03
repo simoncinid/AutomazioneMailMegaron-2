@@ -24,7 +24,7 @@ function rulesFromHardCoded(): ZoneSheetRule[] {
   }));
 }
 
-describe("nuovi agenti — mapping zone (Giovanni in ferie, Antonio attivo)", () => {
+describe("nuovi agenti — mapping zone (Giovanni attivo, Antonio attivo)", () => {
   it("Morgan riceve ancora Pisanova e Don Bosco", () => {
     expect(sheetsForZone("PISANOVA")).toEqual(["MORGAN"]);
     expect(sheetsForZone("DON BOSCO")).toEqual(["MORGAN"]);
@@ -53,7 +53,7 @@ describe("nuovi agenti — mapping zone (Giovanni in ferie, Antonio attivo)", ()
     }
   });
 
-  it("zone Lucca di Giovanni vanno su AG-LUCCA", () => {
+  it("zone Lucca di Giovanni vanno su GIOVANNI", () => {
     const exclusive = [
       "ANTRACCOLI",
       "ARANCIO",
@@ -66,16 +66,16 @@ describe("nuovi agenti — mapping zone (Giovanni in ferie, Antonio attivo)", ()
       "SAN PIETRO A VICO",
     ];
     for (const zone of exclusive) {
-      expect(sheetsForZone(zone), zone).toEqual(["AG-LUCCA"]);
+      expect(sheetsForZone(zone), zone).toEqual(["GIOVANNI"]);
     }
-    expect(sheetsForZone("SAN MARCO")).toEqual(["AG-PISA", "AG-LUCCA"]);
+    expect(sheetsForZone("SAN MARCO")).toEqual(["AG-PISA", "GIOVANNI"]);
   });
 
-  it("disambigua SAN MARCO Lucca → AG-LUCCA, Pisa → AG-PISA", () => {
+  it("disambigua SAN MARCO Lucca → GIOVANNI, Pisa → AG-PISA", () => {
     const rules = rulesFromHardCoded();
     expect(
       resolveSheetForZone("SAN MARCO", rules, "sid", "Default", { city: "Lucca" }).sheetTitle,
-    ).toBe("AG-LUCCA");
+    ).toBe("GIOVANNI");
     expect(
       resolveSheetForZone("SAN MARCO", rules, "sid", "Default", { city: "Pisa" }).sheetTitle,
     ).toBe("AG-PISA");
@@ -92,7 +92,7 @@ describe("nuovi agenti — mapping zone (Giovanni in ferie, Antonio attivo)", ()
 });
 
 describe("agenti sospesi", () => {
-  it("Valentina senza zone; Luis e Giovanni sospesi; Antonio attivo", () => {
+  it("Valentina senza zone; Luis sospeso; Giovanni e Antonio attivi", () => {
     const valentinaZones = getHardCodedZoneSheetMapping().filter(
       ([, sheet]) => sheet.trim().toLowerCase() === "valentina",
     );
@@ -100,6 +100,6 @@ describe("agenti sospesi", () => {
     expect(isSuspendedPisaAgentSheet("VALENTINA")).toBe(true);
     expect(isSuspendedPontederaAgentSheet("ANTONIO")).toBe(false);
     expect(isSuspendedPontederaAgentSheet("LUIS")).toBe(true);
-    expect(isSuspendedLuccaAgentSheet("GIOVANNI")).toBe(true);
+    expect(isSuspendedLuccaAgentSheet("GIOVANNI")).toBe(false);
   });
 });

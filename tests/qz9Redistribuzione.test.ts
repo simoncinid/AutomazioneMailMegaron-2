@@ -52,7 +52,7 @@ describe("QZ9 config allineata al .gs", () => {
     const suspendedBlock = extractGsArrayBlock(gs, "qz9SuspendedAgentOwnerZone");
     const suspendedKeys = parseGsStringMapKeys(suspendedBlock);
     expect(suspendedKeys).toEqual(
-      expect.arrayContaining(["valentina", "luis", "giovanni"]),
+      expect.arrayContaining(["valentina", "luis"]),
     );
     expect(suspendedKeys).not.toContain("marco");
     expect(suspendedKeys).not.toContain("antonio");
@@ -60,23 +60,23 @@ describe("QZ9 config allineata al .gs", () => {
     expect(QZ9_SUSPENDED_AGENT_OWNER_ZONE.marco).toBeUndefined();
     expect(QZ9_SUSPENDED_AGENT_OWNER_ZONE.antonio).toBeUndefined();
     expect(QZ9_SUSPENDED_AGENT_OWNER_ZONE.luis).toBe("pontedera");
-    expect(QZ9_SUSPENDED_AGENT_OWNER_ZONE.giovanni).toBe("lucca");
+    expect(QZ9_SUSPENDED_AGENT_OWNER_ZONE.giovanni).toBeUndefined();
     expect([...SUSPENDED_PISA_AGENT_CODES]).toEqual(["valentina"]);
     expect([...SUSPENDED_PONTEDERA_AGENT_CODES]).toEqual(["luis"]);
-    expect([...SUSPENDED_LUCCA_AGENT_CODES]).toEqual(["giovanni"]);
+    expect([...SUSPENDED_LUCCA_AGENT_CODES]).toEqual([]);
   });
 
-  it("valentina/luis/giovanni fuori dai pool attivi; antonio nel pool Pontedera; marco nel pool Pisa", () => {
+  it("valentina/luis fuori dai pool attivi; giovanni attivo; antonio nel pool Pontedera; marco nel pool Pisa", () => {
     expect(QZ9_POOLS_BY_ZONE.pisa).not.toContain("valentina");
     expect(QZ9_POOLS_BY_ZONE.pisa).toContain("marco");
     expect(QZ9_POOLS_BY_ZONE.pontedera).toContain("antonio");
     expect(QZ9_POOLS_BY_ZONE.pontedera).not.toContain("luis");
-    expect(QZ9_POOLS_BY_ZONE.lucca).not.toContain("giovanni");
+    expect(QZ9_POOLS_BY_ZONE.lucca).toContain("giovanni");
     expect(QZ9_AGENT_OWNER_ZONE_BY_CODE.valentina).toBeUndefined();
     expect(QZ9_AGENT_OWNER_ZONE_BY_CODE.marco).toBe("pisa");
     expect(QZ9_AGENT_OWNER_ZONE_BY_CODE.antonio).toBe("pontedera");
     expect(QZ9_AGENT_OWNER_ZONE_BY_CODE.luis).toBeUndefined();
-    expect(QZ9_AGENT_OWNER_ZONE_BY_CODE.giovanni).toBeUndefined();
+    expect(QZ9_AGENT_OWNER_ZONE_BY_CODE.giovanni).toBe("lucca");
   });
 
   it("morgan/lazzeri/marco/antonio attivi; tab Google tutti MAIUSCOLI", () => {
@@ -176,7 +176,7 @@ describe("QZ9 routing redistribuzione", () => {
     expect(r.destPoolCodes).toEqual(["rebecca", "fausto", "elisabetta"]);
   });
 
-  it("tab giovanni (sospeso) redistribuisce al pool Lucca", () => {
+  it("tab giovanni (attivo) redistribuisce al pool Lucca", () => {
     const r = qz9ComputeRouteForSource("giovanni", agentMap);
     expect(r.mode).toBe("move");
     if (r.mode !== "move") return;

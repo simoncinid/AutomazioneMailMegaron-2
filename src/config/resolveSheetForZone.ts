@@ -114,8 +114,7 @@ function pickSheetByZoneCityProvince(
     case "san marco":
     case "san maro":
       if (cityIn("pisa")) return "AG-PISA";
-      // FERIE GIOVANNI: era "GIOVANNI"
-      if (cityIn("lucca")) return "AG-LUCCA";
+      if (cityIn("lucca")) return "GIOVANNI";
       return null;
     case "san giusto":
       if (cityIn("pisa")) return "AG-PISA";

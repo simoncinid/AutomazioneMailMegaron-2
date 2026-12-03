@@ -62,7 +62,7 @@ const PISA_AGENT_SHEETS = [
 const LUCCA_VIAREGGIO_AGENT_SHEETS = [
   "ALFREDO",
   "MARY",
-  // "GIOVANNI", // FERIE GIOVANNI → v. src/config/suspendedAgents.ts
+  "GIOVANNI",
 ] as const;
 /** Pool Pontedera attivo. */
 const PONTEDERA_AGENT_SHEETS = [
