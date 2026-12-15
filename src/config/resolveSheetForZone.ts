@@ -83,6 +83,9 @@ function pickSheetByZoneCityProvince(
       if (cityIn("crespina lorenzana")) return "FAUSTO";
       if (provinceIn("pisa")) return "AG-PISA";
       return null;
+    case "marina":
+      if (cityIn("pisa")) return "ANDREA";
+      return null;
     case "marciana":
       if (cityIn("cascina")) return "TOMMASO";
       if (provinceIn("livorno")) return "AG-LIVORNO";
@@ -113,11 +116,11 @@ function pickSheetByZoneCityProvince(
       return null;
     case "san marco":
     case "san maro":
-      if (cityIn("pisa")) return "AG-PISA";
+      if (cityIn("pisa")) return "YASSINE";
       if (cityIn("lucca")) return "GIOVANNI";
       return null;
     case "san giusto":
-      if (cityIn("pisa")) return "AG-PISA";
+      if (cityIn("pisa")) return "YASSINE";
       if (cityIn("lucca")) return "AG-LUCCA";
       return null;
     case "sant'anna":

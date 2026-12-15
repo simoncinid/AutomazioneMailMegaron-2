@@ -53,7 +53,8 @@ const sortLeadAgentTabs = [
   "STEFANIA",
   "MORGAN",
   "LAZZERI",
-  "VALENTINA",
+  "ANDREA",
+  "YASSINE",
 ];
 
 /** Ordina il tab impostato in sortLeadSheetName. */

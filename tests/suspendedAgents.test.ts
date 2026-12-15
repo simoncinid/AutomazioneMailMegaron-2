@@ -11,15 +11,15 @@ import {
 
 describe("suspendedAgents", () => {
   it("elenca tutti gli agenti in ferie attesi", () => {
-    expect([...SUSPENDED_PISA_AGENT_CODES]).toEqual(["valentina"]);
+    expect([...SUSPENDED_PISA_AGENT_CODES]).toEqual(["stefania"]);
     expect([...SUSPENDED_PONTEDERA_AGENT_CODES]).toEqual(["luis"]);
     expect([...SUSPENDED_LUCCA_AGENT_CODES]).toEqual([]);
   });
 
   it("riconosce i tab agente indipendentemente dal case", () => {
-    expect(isSuspendedPisaAgentSheet("STEFANIA")).toBe(false);
+    expect(isSuspendedPisaAgentSheet("STEFANIA")).toBe(true);
     expect(isSuspendedPontederaAgentSheet("Elisabetta")).toBe(false);
-    expect(isSuspendedPisaAgentSheet("Valentina")).toBe(true);
+    expect(isSuspendedPisaAgentSheet("Valentina")).toBe(false);
     expect(isSuspendedPisaAgentSheet("Massimo")).toBe(false);
     expect(isSuspendedAgentSheet("Rebecca")).toBe(false);
     expect(isSuspendedAgentSheet("LUIS")).toBe(true);

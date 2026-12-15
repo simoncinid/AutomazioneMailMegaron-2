@@ -46,7 +46,8 @@ const fixShiftedAgentTabs = [
   "STEFANIA",
   "MORGAN",
   "LAZZERI",
-  "VALENTINA",
+  "ANDREA",
+  "YASSINE",
 ];
 
 /** Esegui per riparare tutti i tab agente. */

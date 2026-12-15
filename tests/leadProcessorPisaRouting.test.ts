@@ -140,7 +140,7 @@ describe("processInboundEmail AG-PISA routing", () => {
     await rm(testStateDir, { force: true, recursive: true });
   });
 
-  it("non assegna a Valentina (ferie) se il mapping punta al tab diretto", async () => {
+  it("non assegna a Valentina (tab eliminato) se il mapping punta al tab diretto", async () => {
     const { processInboundEmail } = await import("../src/services/leadProcessor.js");
     const appended: LeadRowPayload[] = [];
     const sheets = {
@@ -187,11 +187,12 @@ describe("processInboundEmail AG-PISA routing", () => {
       "GIUSEPPE",
       "TOMMASO",
       "MATTIA",
-      "STEFANIA",
       "MARCO",
       "LUIGI",
       "MORGAN",
       "LAZZERI",
+      "ANDREA",
+      "YASSINE",
     ]).toContain(appended[0]?.sheetTitle);
   });
 
@@ -391,7 +392,7 @@ describe("processInboundEmail AG-PISA routing", () => {
     } as unknown as ListingRepository;
 
     const env = buildEnv();
-    for (let i = 0; i < 12; i += 1) {
+    for (let i = 0; i < 13; i += 1) {
       const id = i % 2 === 0 ? `passi-${i}` : `calambrone-${i}`;
       await processInboundEmail(
         {
@@ -414,11 +415,12 @@ describe("processInboundEmail AG-PISA routing", () => {
       "GIUSEPPE",
       "TOMMASO",
       "MATTIA",
-      "STEFANIA",
       "MARCO",
       "LUIGI",
       "MORGAN",
       "LAZZERI",
+      "ANDREA",
+      "YASSINE",
     ]);
     expect(appended.map((row) => row.sheetTitle)).not.toContain("ELISABETTA");
     expect(appended.map((row) => row.sheetTitle)).not.toContain("FAUSTO");

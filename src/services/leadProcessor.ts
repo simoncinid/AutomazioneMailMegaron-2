@@ -1,6 +1,8 @@
 import type { AppEnv } from "../config/loadEnv.js";
 import { resolveSheetForZone } from "../config/resolveSheetForZone.js";
 import {
+  isRemovedPisaAgentSheet,
+  isSuspendedAgentSheet,
   isSuspendedLuccaAgentSheet,
   isSuspendedPisaAgentSheet,
   isSuspendedPontederaAgentSheet,
@@ -52,12 +54,13 @@ const PISA_AGENT_SHEETS = [
   "TOMMASO",
   // "REBECCA", // solo pool Pontedera, non Pisa
   "MATTIA",
-  "STEFANIA",
-  // "VALENTINA", // FERIE VALENTINA → v. src/config/suspendedAgents.ts
+  // "STEFANIA", // FERIE STEFANIA → v. src/config/suspendedAgents.ts
   "MARCO",
   "LUIGI",
   "MORGAN",
   "LAZZERI",
+  "ANDREA",
+  "YASSINE",
 ] as const;
 const LUCCA_VIAREGGIO_AGENT_SHEETS = [
   "ALFREDO",
@@ -408,7 +411,7 @@ function pickRandomPisaAgentSheetFromPool(): {
 function pickRandomAgentTarget(env: AppEnv): SheetTarget | null {
   const seen = new Map<string, SheetTarget>();
   for (const rule of env.zoneSheetRules) {
-    if (isAgencySheet(rule.sheetTitle)) continue;
+    if (isAgencySheet(rule.sheetTitle) || isSuspendedAgentSheet(rule.sheetTitle) || isRemovedPisaAgentSheet(rule.sheetTitle)) continue;
     const key = `${rule.spreadsheetId}::${rule.sheetTitle}`;
     if (!seen.has(key)) {
       seen.set(key, { spreadsheetId: rule.spreadsheetId, sheetTitle: rule.sheetTitle });
@@ -417,7 +420,11 @@ function pickRandomAgentTarget(env: AppEnv): SheetTarget | null {
 
   const candidates = [...seen.values()];
   if (candidates.length === 0) {
-    if (!isAgencySheet(env.DEFAULT_SHEET_TITLE)) {
+    if (
+      !isAgencySheet(env.DEFAULT_SHEET_TITLE) &&
+      !isSuspendedAgentSheet(env.DEFAULT_SHEET_TITLE) &&
+      !isRemovedPisaAgentSheet(env.DEFAULT_SHEET_TITLE)
+    ) {
       return {
         spreadsheetId: env.defaultSpreadsheetIdResolved,
         sheetTitle: env.DEFAULT_SHEET_TITLE,
@@ -466,6 +473,11 @@ async function maybeHandleExistingContact(
   }
 
   if (decision.action !== "reactivate" || !decision.existing) return false;
+
+  const previousSheet = decision.existing.rowRef?.sheetTitle;
+  if (previousSheet && (isSuspendedPisaAgentSheet(previousSheet) || isRemovedPisaAgentSheet(previousSheet))) {
+    return false;
+  }
 
   const listingFields = await lookupListingZoneForReactivation(deps, args.selectedListingId);
 
@@ -828,7 +840,7 @@ export async function processInboundEmail(
     }
 
     target = { spreadsheetId: resolved.spreadsheetId, sheetTitle: resolved.sheetTitle };
-    if (isSuspendedPisaAgentSheet(target.sheetTitle)) {
+    if (isSuspendedPisaAgentSheet(target.sheetTitle) || isRemovedPisaAgentSheet(target.sheetTitle)) {
       const reassigned = pickRandomPisaAgentSheetFromPool();
       const originalSheet = target.sheetTitle;
       target = {

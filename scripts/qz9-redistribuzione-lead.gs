@@ -7,13 +7,13 @@
  * 2) qz9InstallTriggerGiornaliero    (una volta)
  *
  * POOL ATTIVI
- * - Pisa:      massimo, davide, eros, samuele, giuseppe, tommaso, mattia, stefania, marco, luigi, morgan, lazzeri
+ * - Pisa:      massimo, davide, eros, samuele, giuseppe, tommaso, mattia, marco, luigi, morgan, lazzeri, andrea, yassine
  * - Pontedera: rebecca, fausto, elisabetta, antonio
  * - Livorno:   matteo, viviana, massimiliano, guido, lisa
  * - Lucca:     alfredo, mary
  *
  * FERIE / SOSPESI (tab sorgente restano attivi; lead nuovi non vanno a loro)
- * - Pisa:      valentina (nessuna zona; ex DON BOSCO/PISANOVA → morgan)
+ * - Pisa:      stefania (CISANELLO e PIAGGE → pool Pisa nel backend)
  * - Pontedera: luis (zone → AG-PONTEDERA nel backend)
  *
  * LAZZERI: zone dirette RIGLIONE / ORATOIO / PUTIGNANO + pool random Pisa
@@ -78,7 +78,7 @@ const qz9PoolsByZone = {
   pontedera: ["rebecca", "fausto", "elisabetta", "antonio"],
   livorno: ["matteo", "viviana", "massimiliano", "guido", "lisa"],
   lucca: ["alfredo", "mary", "giovanni"],
-  pisa: ["massimo", "davide", "eros", "samuele", "giuseppe", "tommaso", "mattia", "stefania", "marco", "luigi", "morgan", "lazzeri"],
+  pisa: ["massimo", "davide", "eros", "samuele", "giuseppe", "tommaso", "mattia", "marco", "luigi", "morgan", "lazzeri", "andrea", "yassine"],
   viareggio: [],
 };
 
@@ -106,7 +106,8 @@ const qz9AgentOwnerZoneByCode = {
   mattia: "pisa",
   marco: "pisa",
   luigi: "pisa",
-  stefania: "pisa",
+  andrea: "pisa",
+  yassine: "pisa",
   morgan: "pisa",
   lazzeri: "pisa",
 
@@ -123,7 +124,7 @@ const qz9AgentOwnerZoneByCode = {
  */
 const qz9SuspendedAgentOwnerZone = {
   // Pisa — sospesi (fuori pool; tab ancora sorgente per drenare "Da Chiamare")
-  valentina: "pisa", // nessuna zona in mapping; lead residui → pool pisa
+  stefania: "pisa",
   // Pontedera / Lucca — sospesi
   luis: "pontedera",
 };
@@ -157,12 +158,13 @@ const qz9AgentTabByCode = {
   mattia: "MATTIA",
   marco: "MARCO",
   luigi: "LUIGI",
-  stefania: "STEFANIA",
   morgan: "MORGAN",
   lazzeri: "LAZZERI",
+  andrea: "ANDREA",
+  yassine: "YASSINE",
 
   // Sospesi (tab sorgente)
-  valentina: "VALENTINA",
+  stefania: "STEFANIA",
   luis: "LUIS",
   giovanni: "GIOVANNI",
 };

@@ -1,4 +1,5 @@
 import type { AppEnv } from "../config/loadEnv.js";
+import { isRemovedPisaAgentSheet, SUSPENDED_PISA_AGENT_CODES } from "../config/suspendedAgents.js";
 import { logger } from "../logging/logger.js";
 import { withGoogleSheetsOperation } from "../sheets/googleSheetsOperation.js";
 import { formatSheetRange } from "../sheets/sheetRange.js";
@@ -400,7 +401,11 @@ function buildTrackedTargets(env: AppEnv): SheetTarget[] {
   };
 
   for (const rule of env.zoneSheetRules) {
-    push(rule.spreadsheetId, rule.sheetTitle);
+    if (!isRemovedPisaAgentSheet(rule.sheetTitle)) push(rule.spreadsheetId, rule.sheetTitle);
+  }
+
+  for (const code of SUSPENDED_PISA_AGENT_CODES) {
+    push(env.defaultSpreadsheetIdResolved, code.toUpperCase());
   }
 
   return [...out.values()];

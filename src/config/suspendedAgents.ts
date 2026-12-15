@@ -20,14 +20,12 @@
  *    Rimuovere da qz9SuspendedAgentOwnerZone; aggiungere a qz9AgentOwnerZoneByCode
  *    e al pool qz9PoolsByZone corrispondente.
  *
- * Sospesi (ott 2026):
- * - Pisa:      valentina (nessuna zona; DON BOSCO/PISANOVA → MORGAN)
+ * Sospesi:
+ * - Pisa:      stefania → zone su AG-PISA (pool attivo)
  * - Pontedera: luis → zone su AG-PONTEDERA (pool attivo)
- *
- * Valentina: tab resta sorgente QZ9 per drenare lead residui; fuori pool e senza mapping zone.
  */
 
-export const SUSPENDED_PISA_AGENT_CODES = ["valentina"] as const;
+export const SUSPENDED_PISA_AGENT_CODES = ["stefania"] as const;
 export const SUSPENDED_PONTEDERA_AGENT_CODES = ["luis"] as const;
 export const SUSPENDED_LUCCA_AGENT_CODES = [] as const;
 
@@ -41,6 +39,11 @@ const SUSPENDED_LUCCA = new Set<string>(SUSPENDED_LUCCA_AGENT_CODES);
 
 function normalizeAgentCode(value: string): string {
   return value.trim().toLowerCase();
+}
+
+/** Compatibilità con mapping esterni che puntano ancora al tab eliminato. */
+export function isRemovedPisaAgentSheet(sheetTitle: string): boolean {
+  return normalizeAgentCode(sheetTitle) === "valentina";
 }
 
 export function isSuspendedPisaAgentSheet(sheetTitle: string): boolean {

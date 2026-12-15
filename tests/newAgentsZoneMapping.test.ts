@@ -68,17 +68,29 @@ describe("nuovi agenti — mapping zone (Giovanni attivo, Antonio attivo)", () =
     for (const zone of exclusive) {
       expect(sheetsForZone(zone), zone).toEqual(["GIOVANNI"]);
     }
-    expect(sheetsForZone("SAN MARCO")).toEqual(["AG-PISA", "GIOVANNI"]);
+    expect(sheetsForZone("SAN MARCO")).toEqual(["YASSINE", "GIOVANNI"]);
   });
 
-  it("disambigua SAN MARCO Lucca → GIOVANNI, Pisa → AG-PISA", () => {
+  it("disambigua SAN MARCO Lucca → GIOVANNI, Pisa → YASSINE", () => {
     const rules = rulesFromHardCoded();
     expect(
       resolveSheetForZone("SAN MARCO", rules, "sid", "Default", { city: "Lucca" }).sheetTitle,
     ).toBe("GIOVANNI");
     expect(
       resolveSheetForZone("SAN MARCO", rules, "sid", "Default", { city: "Pisa" }).sheetTitle,
-    ).toBe("AG-PISA");
+    ).toBe("YASSINE");
+  });
+
+  it.each([
+    ["Marina di Pisa", "Pisa", "ANDREA"],
+    ["Marina", "Pisa", "ANDREA"],
+    ["Tirrenia", "Pisa", "ANDREA"],
+    ["Calambrone", "Pisa", "ANDREA"],
+    ["San Giusto", "Pisa", "YASSINE"],
+    ["San Giusto", "Lucca", "AG-LUCCA"],
+  ])("assegna %s (%s) a %s", (zone, city, sheet) => {
+    const target = resolveSheetForZone(zone, rulesFromHardCoded(), "sid", "Default", { city });
+    expect(target.sheetTitle).toBe(sheet);
   });
 
   it("disambigua Centro Storico Ponsacco → ANTONIO", () => {
@@ -92,12 +104,14 @@ describe("nuovi agenti — mapping zone (Giovanni attivo, Antonio attivo)", () =
 });
 
 describe("agenti sospesi", () => {
-  it("Valentina senza zone; Luis sospeso; Giovanni e Antonio attivi", () => {
+  it("Valentina senza zone; Stefania e Luis sospesi; Giovanni e Antonio attivi", () => {
     const valentinaZones = getHardCodedZoneSheetMapping().filter(
       ([, sheet]) => sheet.trim().toLowerCase() === "valentina",
     );
     expect(valentinaZones).toEqual([]);
-    expect(isSuspendedPisaAgentSheet("VALENTINA")).toBe(true);
+    expect(sheetsForZone("CISANELLO")).toEqual(["AG-PISA"]);
+    expect(sheetsForZone("PIAGGE")).toEqual(["AG-PISA"]);
+    expect(isSuspendedPisaAgentSheet("STEFANIA")).toBe(true);
     expect(isSuspendedPontederaAgentSheet("ANTONIO")).toBe(false);
     expect(isSuspendedPontederaAgentSheet("LUIS")).toBe(true);
     expect(isSuspendedLuccaAgentSheet("GIOVANNI")).toBe(false);

@@ -10,20 +10,20 @@ const BASE_HARD_CODED_ZONE_SHEET_MAPPING: Array<[string, string]> = [
   // Checklist completa: src/config/suspendedAgents.ts
   ["BARBARICINA", "LUIGI"],
   ["BORGHETTO", "EROS"],
-  ["CALAMBRONE", "AG-PISA"],
+  ["CALAMBRONE", "ANDREA"],
   ["CEP", "LUIGI"],
-  ["CISANELLO", "STEFANIA"],
+  ["CISANELLO", "AG-PISA"], // FERIE STEFANIA
   ["COLTANO", "AG-PONTEDERA"], // FERIE REBECCA: era "REBECCA"
-  ["DON BOSCO", "MORGAN"], // era VALENTINA → AG-PISA
+  ["DON BOSCO", "MORGAN"],
   ["GAGNO", "LUIGI"],
   ["I PASSI", "LUIGI"],
   ["LA VETTOLA", "LUIGI"],
-  ["MARINA DI PISA", "AG-PISA"],
+  ["MARINA DI PISA", "ANDREA"],
   ["MONTACCHIELLO", "AG-PONTEDERA"], // FERIE REBECCA: era "REBECCA"
   ["ORATOIO", "LAZZERI"],
   ["OSPEDALETTO", "AG-PONTEDERA"], // FERIE REBECCA: era "REBECCA"
-  ["PIAGGE", "STEFANIA"],
-  ["PISANOVA", "MORGAN"], // era VALENTINA → AG-PISA
+  ["PIAGGE", "AG-PISA"], // FERIE STEFANIA
+  ["PISANOVA", "MORGAN"],
   ["PORTA A LUCCA", "GIUSEPPE"],
   ["PORTA A MARE", "MARCO"],
   ["PORTA FIORENTINA", "MASSIMO"],
@@ -33,8 +33,8 @@ const BASE_HARD_CODED_ZONE_SHEET_MAPPING: Array<[string, string]> = [
   ["PUTIGNANO", "LAZZERI"],
   ["RIGLIONE", "LAZZERI"],
   ["SAN FRANCESCO", "EROS"],
-  ["SAN GIUSTO", "AG-PISA"],
-  ["SAN MARCO", "AG-PISA"],
+  ["SAN GIUSTO", "YASSINE"],
+  ["SAN MARCO", "YASSINE"],
   ["SAN MARTINO", "SAMUELE"],
   ["SAN PIERO A GRADO", "AG-PISA"],
   ["SAN ROSSORE", "LUIGI"],
@@ -42,7 +42,7 @@ const BASE_HARD_CODED_ZONE_SHEET_MAPPING: Array<[string, string]> = [
   ["SANT'ANTONIO", "MARCO"],
   ["SANT'ERMETE", "MASSIMO"],
   ["STAZIONE", "SAMUELE"],
-  ["TIRRENIA", "AG-PISA"],
+  ["TIRRENIA", "ANDREA"],
   ["Bientina", "AG-PONTEDERA"],
   ["Buti", "AG-PONTEDERA"],
   ["Calci", "GIUSEPPE"],

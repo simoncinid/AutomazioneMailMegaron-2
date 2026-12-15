@@ -52,27 +52,27 @@ describe("QZ9 config allineata al .gs", () => {
     const suspendedBlock = extractGsArrayBlock(gs, "qz9SuspendedAgentOwnerZone");
     const suspendedKeys = parseGsStringMapKeys(suspendedBlock);
     expect(suspendedKeys).toEqual(
-      expect.arrayContaining(["valentina", "luis"]),
+      expect.arrayContaining(["stefania", "luis"]),
     );
     expect(suspendedKeys).not.toContain("marco");
     expect(suspendedKeys).not.toContain("antonio");
-    expect(QZ9_SUSPENDED_AGENT_OWNER_ZONE.valentina).toBe("pisa");
+    expect(QZ9_SUSPENDED_AGENT_OWNER_ZONE.stefania).toBe("pisa");
     expect(QZ9_SUSPENDED_AGENT_OWNER_ZONE.marco).toBeUndefined();
     expect(QZ9_SUSPENDED_AGENT_OWNER_ZONE.antonio).toBeUndefined();
     expect(QZ9_SUSPENDED_AGENT_OWNER_ZONE.luis).toBe("pontedera");
     expect(QZ9_SUSPENDED_AGENT_OWNER_ZONE.giovanni).toBeUndefined();
-    expect([...SUSPENDED_PISA_AGENT_CODES]).toEqual(["valentina"]);
+    expect([...SUSPENDED_PISA_AGENT_CODES]).toEqual(["stefania"]);
     expect([...SUSPENDED_PONTEDERA_AGENT_CODES]).toEqual(["luis"]);
     expect([...SUSPENDED_LUCCA_AGENT_CODES]).toEqual([]);
   });
 
-  it("valentina/luis fuori dai pool attivi; giovanni attivo; antonio nel pool Pontedera; marco nel pool Pisa", () => {
-    expect(QZ9_POOLS_BY_ZONE.pisa).not.toContain("valentina");
+  it("stefania/luis fuori dai pool attivi; giovanni attivo; antonio nel pool Pontedera; marco nel pool Pisa", () => {
+    expect(QZ9_POOLS_BY_ZONE.pisa).not.toContain("stefania");
     expect(QZ9_POOLS_BY_ZONE.pisa).toContain("marco");
     expect(QZ9_POOLS_BY_ZONE.pontedera).toContain("antonio");
     expect(QZ9_POOLS_BY_ZONE.pontedera).not.toContain("luis");
     expect(QZ9_POOLS_BY_ZONE.lucca).toContain("giovanni");
-    expect(QZ9_AGENT_OWNER_ZONE_BY_CODE.valentina).toBeUndefined();
+    expect(QZ9_AGENT_OWNER_ZONE_BY_CODE.stefania).toBeUndefined();
     expect(QZ9_AGENT_OWNER_ZONE_BY_CODE.marco).toBe("pisa");
     expect(QZ9_AGENT_OWNER_ZONE_BY_CODE.antonio).toBe("pontedera");
     expect(QZ9_AGENT_OWNER_ZONE_BY_CODE.luis).toBeUndefined();
@@ -121,12 +121,12 @@ describe("QZ9 routing redistribuzione", () => {
     expect(r.destPoolCodes).toEqual(QZ9_POOLS_BY_ZONE.livorno);
   });
 
-  it("tab valentina (sospesa) redistribuisce al pool Pisa esclusa se stessa", () => {
-    const r = qz9ComputeRouteForSource("valentina", agentMap);
+  it("tab stefania (sospesa) redistribuisce al pool Pisa esclusa se stessa", () => {
+    const r = qz9ComputeRouteForSource("stefania", agentMap);
     expect(r.mode).toBe("move");
     if (r.mode !== "move") return;
     expect(r.routeZone).toBe("pisa");
-    expect(r.destPoolCodes).not.toContain("valentina");
+    expect(r.destPoolCodes).not.toContain("stefania");
     expect(r.destPoolCodes).toContain("marco");
     expect(r.destPoolCodes).toContain("morgan");
   });
@@ -192,8 +192,8 @@ describe("QZ9 routing redistribuzione", () => {
     expect(r.routeKey).toBe("agent_tommaso_pisa");
   });
 
-  it("round-robin su lead da valentina cicla il pool Pisa", () => {
-    const r = qz9ComputeRouteForSource("valentina", agentMap);
+  it("round-robin su lead da stefania cicla il pool Pisa", () => {
+    const r = qz9ComputeRouteForSource("stefania", agentMap);
     expect(r.mode).toBe("move");
     if (r.mode !== "move") return;
 
@@ -205,9 +205,9 @@ describe("QZ9 routing redistribuzione", () => {
 
     expect(picks[0]).toBe("massimo");
     expect(picks[1]).toBe("davide");
-    expect(picks[r.destPoolCodes.length - 1]).toBe("lazzeri");
+    expect(picks.slice(r.destPoolCodes.length - 2, r.destPoolCodes.length)).toEqual(["andrea", "yassine"]);
     expect(picks[r.destPoolCodes.length]).toBe("massimo");
-    expect(picks).not.toContain("valentina");
+    expect(picks).not.toContain("stefania");
   });
 
   it("sorgente sconosciuta → skip", () => {

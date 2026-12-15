@@ -107,7 +107,6 @@ const DEFAULT_PERSON_CONTACTS: Record<string, ReplyContact> = {
   tommaso: { fullName: "Tommaso Pasquini", phone: "3287555205", email: "tommaso.pasquini@megaronimmobiliare.it" },
   mattia: { fullName: "Mattia Pellegrini", phone: "3534667302", email: "mattia.pellegrini@megaronimmobiliare.it" },
   stefania: { fullName: "Stefania Lupo", phone: "3804137182", email: "stefania.lupo@megaronimmobiliare.it" },
-  valentina: { fullName: "Valentina Foà", phone: "3395063633", email: "valentina.foa@megaronimmobiliare.it" },
   marco: { fullName: "Marco Rossi", phone: "3703124895", email: "marco.rossi@megaronimmobiliare.it" },
   massimo: { fullName: "Massimo Nieri", phone: "3341488711", email: "massimo.nieri@megaronimmobiliare.it" },
   lazzeri: { fullName: "David Lazzeri", phone: "3209462758", email: "david.lazzeri@megaronimmobiliare.it" },
@@ -135,7 +134,7 @@ const POOL_CODES_BY_ZONE: Record<AgencyZone, string[]> = {
   pontedera: ["rebecca", "fausto", "elisabetta", "antonio"],
   livorno: ["matteo", "viviana", "massimiliano", "guido", "lisa"],
   lucca: ["alfredo", "mary", "giovanni"],
-  pisa: ["massimo", "davide", "eros", "samuele", "giuseppe", "tommaso", "mattia", "stefania", "marco", "luigi", "morgan", "lazzeri"],
+  pisa: ["massimo", "davide", "eros", "samuele", "giuseppe", "tommaso", "mattia", "marco", "luigi", "morgan", "lazzeri", "andrea", "yassine"],
   viareggio: [],
 };
 
@@ -163,10 +162,9 @@ const AGENT_OWNER_ZONE_BY_CODE: Partial<Record<string, AgencyZone>> = {
   mattia: "pisa",
   marco: "pisa",
   luigi: "pisa",
-  stefania: "pisa",
+  // stefania: "pisa", // FERIE STEFANIA
   morgan: "pisa",
   lazzeri: "pisa",
-  // valentina: "pisa", // FERIE VALENTINA → v. suspendedAgents.ts
 };
 
 function buildAgentZoneByCode(): Map<string, AgencyZone> {

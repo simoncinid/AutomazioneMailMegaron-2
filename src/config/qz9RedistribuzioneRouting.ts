@@ -37,11 +37,12 @@ export const QZ9_POOLS_BY_ZONE: Record<string, string[]> = {
     "giuseppe",
     "tommaso",
     "mattia",
-    "stefania",
     "marco",
     "luigi",
     "morgan",
     "lazzeri",
+    "andrea",
+    "yassine",
   ],
   viareggio: [],
 };
@@ -64,7 +65,8 @@ export const QZ9_AGENT_OWNER_ZONE_BY_CODE: Record<string, string> = {
   mattia: "pisa",
   marco: "pisa",
   luigi: "pisa",
-  stefania: "pisa",
+  andrea: "pisa",
+  yassine: "pisa",
   morgan: "pisa",
   lazzeri: "pisa",
   rebecca: "pontedera",
@@ -75,7 +77,7 @@ export const QZ9_AGENT_OWNER_ZONE_BY_CODE: Record<string, string> = {
 
 /** Sospesi: tab sorgente, fuori pool. */
 export const QZ9_SUSPENDED_AGENT_OWNER_ZONE: Record<string, string> = {
-  valentina: "pisa",
+  stefania: "pisa",
   luis: "pontedera",
 };
 
@@ -105,7 +107,8 @@ export const QZ9_AGENT_TAB_BY_CODE: Record<string, string> = {
   stefania: "STEFANIA",
   morgan: "MORGAN",
   lazzeri: "LAZZERI",
-  valentina: "VALENTINA",
+  andrea: "ANDREA",
+  yassine: "YASSINE",
   marco: "MARCO",
 };
 
