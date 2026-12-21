@@ -22,11 +22,11 @@
  *
  * Sospesi:
  * - Pisa:      stefania → zone su AG-PISA (pool attivo)
- * - Pontedera: luis → zone su AG-PONTEDERA (pool attivo)
+ * - Pontedera: luis, fausto → zone su AG-PONTEDERA (pool attivo)
  */
 
 export const SUSPENDED_PISA_AGENT_CODES = ["stefania"] as const;
-export const SUSPENDED_PONTEDERA_AGENT_CODES = ["luis"] as const;
+export const SUSPENDED_PONTEDERA_AGENT_CODES = ["luis", "fausto"] as const;
 export const SUSPENDED_LUCCA_AGENT_CODES = [] as const;
 
 export type SuspendedPisaAgentCode = (typeof SUSPENDED_PISA_AGENT_CODES)[number];

@@ -63,7 +63,7 @@ function pickSheetByZoneCityProvince(
     case "cevoli":
       // FERIE LUIS: era "LUIS"
       if (cityIn("vicopisano")) return "AG-PONTEDERA";
-      if (cityIn("casciana terme lari")) return "FAUSTO";
+      if (cityIn("casciana terme lari")) return "AG-PONTEDERA";
       return null;
     case "darsena":
       if (cityIn("livorno")) return "AG-LIVORNO";
@@ -80,7 +80,7 @@ function pickSheetByZoneCityProvince(
       if (cityIn("chianni")) return "AG-PONTEDERA";
       return null;
     case "lorenzana":
-      if (cityIn("crespina lorenzana")) return "FAUSTO";
+      if (cityIn("crespina lorenzana")) return "AG-PONTEDERA";
       if (provinceIn("pisa")) return "AG-PISA";
       return null;
     case "marina":
@@ -103,7 +103,7 @@ function pickSheetByZoneCityProvince(
       if (cityIn("livorno")) return "GUIDO";
       return null;
     case "quattro strade":
-      if (cityIn("casciana terme lari")) return "FAUSTO";
+      if (cityIn("casciana terme lari")) return "AG-PONTEDERA";
       if (cityIn("bientina")) return "AG-PONTEDERA";
       return null;
     case "quatro strade":
@@ -138,7 +138,7 @@ function pickSheetByZoneCityProvince(
       return null;
     case "usigliano":
       if (cityIn("palaia")) return "AG-PONTEDERA";
-      if (cityIn("casciana terme lari")) return "FAUSTO";
+      if (cityIn("casciana terme lari")) return "AG-PONTEDERA";
       return null;
     default:
       return null;

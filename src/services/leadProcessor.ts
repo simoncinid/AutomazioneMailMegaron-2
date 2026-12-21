@@ -71,7 +71,6 @@ const LUCCA_VIAREGGIO_AGENT_SHEETS = [
 const PONTEDERA_AGENT_SHEETS = [
   // "LUIS", // FERIE LUIS → v. src/config/suspendedAgents.ts
   "REBECCA",
-  "FAUSTO",
   "ELISABETTA",
   "ANTONIO",
 ] as const;
@@ -475,7 +474,7 @@ async function maybeHandleExistingContact(
   if (decision.action !== "reactivate" || !decision.existing) return false;
 
   const previousSheet = decision.existing.rowRef?.sheetTitle;
-  if (previousSheet && (isSuspendedPisaAgentSheet(previousSheet) || isRemovedPisaAgentSheet(previousSheet))) {
+  if (previousSheet && (isSuspendedAgentSheet(previousSheet) || isRemovedPisaAgentSheet(previousSheet))) {
     return false;
   }
 

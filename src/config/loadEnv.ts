@@ -612,27 +612,16 @@ const BASE_HARD_CODED_ZONE_SHEET_MAPPING: Array<[string, string]> = [
   ["PONTINO", "LISA"],
 ];
 
-/** Zone personali ripristinate con la riattivazione di Rebecca e Fausto. */
+/** Zone personali ripristinate con la riattivazione di Rebecca. */
 const REBECCA_DIRECT_ZONE_KEYS = new Set([
   "coltano",
   "montacchiello",
   "ospedaletto",
   "calcinaia",
 ]);
-const FAUSTO_DIRECT_ZONE_KEYS = new Set([
-  "casciana terme lari", "boschi di lari", "casciana alta", "casciana terme", "cevoli",
-  "colle montanino", "la capannina", "lari", "lavaiano", "parlascio", "perignano",
-  "quattro strade", "san ruffino", "sant'ermo", "usigliano", "crespina lorenzana",
-  "belvedere", "botteghino", "cenaia", "cenaia vecchia", "ceppaiano", "colle alberti",
-  "crespina", "fungiaia", "i gioielli", "ii colle", "la casa", "la tana", "laura",
-  "lavoria", "le lame", "lorenzana", "migliano", "siberia", "tremoleto", "tripalle",
-  "vicchio", "volpaia",
-]);
-
 const HARD_CODED_ZONE_SHEET_MAPPING = BASE_HARD_CODED_ZONE_SHEET_MAPPING.map(([zone, sheetTitle]) => {
   const key = zone.trim().toLowerCase();
   if (REBECCA_DIRECT_ZONE_KEYS.has(key)) return [zone, "REBECCA"] as [string, string];
-  if (FAUSTO_DIRECT_ZONE_KEYS.has(key)) return [zone, "FAUSTO"] as [string, string];
   return [zone, sheetTitle] as [string, string];
 });
 

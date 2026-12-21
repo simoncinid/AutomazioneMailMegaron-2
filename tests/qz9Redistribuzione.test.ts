@@ -52,7 +52,7 @@ describe("QZ9 config allineata al .gs", () => {
     const suspendedBlock = extractGsArrayBlock(gs, "qz9SuspendedAgentOwnerZone");
     const suspendedKeys = parseGsStringMapKeys(suspendedBlock);
     expect(suspendedKeys).toEqual(
-      expect.arrayContaining(["stefania", "luis"]),
+      expect.arrayContaining(["stefania", "luis", "fausto"]),
     );
     expect(suspendedKeys).not.toContain("marco");
     expect(suspendedKeys).not.toContain("antonio");
@@ -60,9 +60,10 @@ describe("QZ9 config allineata al .gs", () => {
     expect(QZ9_SUSPENDED_AGENT_OWNER_ZONE.marco).toBeUndefined();
     expect(QZ9_SUSPENDED_AGENT_OWNER_ZONE.antonio).toBeUndefined();
     expect(QZ9_SUSPENDED_AGENT_OWNER_ZONE.luis).toBe("pontedera");
+    expect(QZ9_SUSPENDED_AGENT_OWNER_ZONE.fausto).toBe("pontedera");
     expect(QZ9_SUSPENDED_AGENT_OWNER_ZONE.giovanni).toBeUndefined();
     expect([...SUSPENDED_PISA_AGENT_CODES]).toEqual(["stefania"]);
-    expect([...SUSPENDED_PONTEDERA_AGENT_CODES]).toEqual(["luis"]);
+    expect([...SUSPENDED_PONTEDERA_AGENT_CODES]).toEqual(["luis", "fausto"]);
     expect([...SUSPENDED_LUCCA_AGENT_CODES]).toEqual([]);
   });
 
@@ -109,7 +110,7 @@ describe("QZ9 routing redistribuzione", () => {
     expect(r.mode).toBe("move");
     if (r.mode !== "move") return;
     expect(r.routeZone).toBe("pontedera");
-    expect(r.destPoolCodes).toEqual(["rebecca", "fausto", "elisabetta", "antonio"]);
+    expect(r.destPoolCodes).toEqual(["rebecca", "elisabetta", "antonio"]);
     expect(r.destPoolCodes).toContain("antonio");
     expect(r.destPoolCodes).not.toContain("luis");
   });
@@ -157,13 +158,13 @@ describe("QZ9 routing redistribuzione", () => {
     expect(r.destPoolCodes).toContain("morgan");
   });
 
-  it("tab luis (sospeso) redistribuisce al pool Pontedera", () => {
-    const r = qz9ComputeRouteForSource("luis", agentMap);
+  it.each(["luis", "fausto"])("tab %s (sospeso) redistribuisce al pool Pontedera", (code) => {
+    const r = qz9ComputeRouteForSource(code, agentMap);
     expect(r.mode).toBe("move");
     if (r.mode !== "move") return;
     expect(r.routeZone).toBe("pontedera");
     expect(r.destPoolCodes).not.toContain("luis");
-    expect(r.destPoolCodes).toEqual(["rebecca", "fausto", "elisabetta", "antonio"]);
+    expect(r.destPoolCodes).toEqual(["rebecca", "elisabetta", "antonio"]);
   });
 
   it("tab antonio (attivo) redistribuisce agli altri Pontedera (senza antonio)", () => {
@@ -173,7 +174,7 @@ describe("QZ9 routing redistribuzione", () => {
     expect(r.routeZone).toBe("pontedera");
     expect(r.destPoolCodes).not.toContain("antonio");
     expect(r.destPoolCodes).not.toContain("luis");
-    expect(r.destPoolCodes).toEqual(["rebecca", "fausto", "elisabetta"]);
+    expect(r.destPoolCodes).toEqual(["rebecca", "elisabetta"]);
   });
 
   it("tab giovanni (attivo) redistribuisce al pool Lucca", () => {

@@ -60,7 +60,7 @@ function buildListing(): GestimListingRow {
 }
 
 describe("riattivazione contatto: zona dal nuovo annuncio", () => {
-  it("non riusa Ponsacco: passa al DB zona e provincia di 2024P088", async () => {
+  it.each(["elisabetta", "fausto"])("usa la zona del nuovo annuncio per un contatto già assegnato a %s", async (sheetTitle) => {
     const { processInboundEmail } = await import("../src/services/leadProcessor.js");
     const appended: LeadRowPayload[] = [];
     const reactivations: ReactivationPayload[] = [];
@@ -77,7 +77,7 @@ describe("riattivazione contatto: zona dal nuovo annuncio", () => {
     const existing: LeadRecurrenceDecision["existing"] = {
       assignedAt: new Date("2026-07-13T11:20:00Z"),
       status: "chiamato",
-      rowRef: { spreadsheetId: "spreadsheet-id", sheetTitle: "fausto", rowNumber: 12 },
+      rowRef: { spreadsheetId: "spreadsheet-id", sheetTitle, rowNumber: 12 },
       snapshot: {
         leadEmail: "old@example.com",
         listingId: "2026P076",
@@ -99,7 +99,7 @@ describe("riattivazione contatto: zona dal nuovo annuncio", () => {
       })),
       reactivateExistingRow: vi.fn(async (_decision: LeadRecurrenceDecision, payload: ReactivationPayload) => {
         reactivations.push(payload);
-        return { spreadsheetId: "spreadsheet-id", sheetTitle: "fausto", rowNumber: 12 };
+        return { spreadsheetId: "spreadsheet-id", sheetTitle, rowNumber: 12 };
       }),
     };
 
@@ -119,6 +119,13 @@ describe("riattivazione contatto: zona dal nuovo annuncio", () => {
       },
       new Date("2026-09-08T07:00:00Z"),
     );
+
+    if (sheetTitle === "fausto") {
+      expect(reactivations).toHaveLength(0);
+      expect(appended).toHaveLength(1);
+      expect(["REBECCA", "ELISABETTA", "ANTONIO"]).toContain(appended[0]?.sheetTitle);
+      return;
+    }
 
     expect(appended).toHaveLength(0);
     expect(reactivations).toHaveLength(1);

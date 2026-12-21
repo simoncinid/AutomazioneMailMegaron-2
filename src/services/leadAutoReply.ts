@@ -131,7 +131,7 @@ const AGENCY_ZONE_BY_SHEET: Partial<Record<string, AgencyZone>> = {
 };
 
 const POOL_CODES_BY_ZONE: Record<AgencyZone, string[]> = {
-  pontedera: ["rebecca", "fausto", "elisabetta", "antonio"],
+  pontedera: ["rebecca", "elisabetta", "antonio"],
   livorno: ["matteo", "viviana", "massimiliano", "guido", "lisa"],
   lucca: ["alfredo", "mary", "giovanni"],
   pisa: ["massimo", "davide", "eros", "samuele", "giuseppe", "tommaso", "mattia", "marco", "luigi", "morgan", "lazzeri", "andrea", "yassine"],
@@ -141,7 +141,6 @@ const POOL_CODES_BY_ZONE: Record<AgencyZone, string[]> = {
 const AGENT_OWNER_ZONE_BY_CODE: Partial<Record<string, AgencyZone>> = {
   // RIATTIVARE: decommentare riga agente + aggiungere a POOL_CODES_BY_ZONE sopra.
   rebecca: "pontedera",
-  fausto: "pontedera",
   elisabetta: "pontedera",
   // luis: "pontedera", // FERIE LUIS → v. suspendedAgents.ts
   antonio: "pontedera",
