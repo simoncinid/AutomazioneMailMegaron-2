@@ -134,7 +134,7 @@ const POOL_CODES_BY_ZONE: Record<AgencyZone, string[]> = {
   pontedera: ["rebecca", "elisabetta", "antonio"],
   livorno: ["matteo", "viviana", "massimiliano", "guido", "lisa"],
   lucca: ["alfredo", "mary", "giovanni"],
-  pisa: ["massimo", "davide", "eros", "samuele", "giuseppe", "tommaso", "mattia", "marco", "luigi", "morgan", "lazzeri", "andrea", "yassine"],
+  pisa: ["massimo", "davide", "eros", "samuele", "tommaso", "mattia", "marco", "luigi", "morgan", "lazzeri", "andrea", "yassine"],
   viareggio: [],
 };
 
@@ -156,7 +156,6 @@ const AGENT_OWNER_ZONE_BY_CODE: Partial<Record<string, AgencyZone>> = {
   massimo: "pisa",
   davide: "pisa",
   samuele: "pisa",
-  giuseppe: "pisa",
   tommaso: "pisa",
   mattia: "pisa",
   marco: "pisa",

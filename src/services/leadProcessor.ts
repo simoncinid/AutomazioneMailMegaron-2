@@ -50,7 +50,6 @@ const PISA_AGENT_SHEETS = [
   "DAVIDE",
   "EROS",
   "SAMUELE",
-  "GIUSEPPE",
   "TOMMASO",
   // "REBECCA", // solo pool Pontedera, non Pisa
   "MATTIA",

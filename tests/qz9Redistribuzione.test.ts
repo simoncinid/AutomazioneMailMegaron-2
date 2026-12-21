@@ -52,7 +52,7 @@ describe("QZ9 config allineata al .gs", () => {
     const suspendedBlock = extractGsArrayBlock(gs, "qz9SuspendedAgentOwnerZone");
     const suspendedKeys = parseGsStringMapKeys(suspendedBlock);
     expect(suspendedKeys).toEqual(
-      expect.arrayContaining(["stefania", "luis", "fausto"]),
+      expect.arrayContaining(["stefania", "giuseppe", "luis", "fausto"]),
     );
     expect(suspendedKeys).not.toContain("marco");
     expect(suspendedKeys).not.toContain("antonio");
@@ -62,7 +62,7 @@ describe("QZ9 config allineata al .gs", () => {
     expect(QZ9_SUSPENDED_AGENT_OWNER_ZONE.luis).toBe("pontedera");
     expect(QZ9_SUSPENDED_AGENT_OWNER_ZONE.fausto).toBe("pontedera");
     expect(QZ9_SUSPENDED_AGENT_OWNER_ZONE.giovanni).toBeUndefined();
-    expect([...SUSPENDED_PISA_AGENT_CODES]).toEqual(["stefania"]);
+    expect([...SUSPENDED_PISA_AGENT_CODES]).toEqual(["stefania", "giuseppe"]);
     expect([...SUSPENDED_PONTEDERA_AGENT_CODES]).toEqual(["luis", "fausto"]);
     expect([...SUSPENDED_LUCCA_AGENT_CODES]).toEqual([]);
   });
@@ -122,12 +122,12 @@ describe("QZ9 routing redistribuzione", () => {
     expect(r.destPoolCodes).toEqual(QZ9_POOLS_BY_ZONE.livorno);
   });
 
-  it("tab stefania (sospesa) redistribuisce al pool Pisa esclusa se stessa", () => {
-    const r = qz9ComputeRouteForSource("stefania", agentMap);
+  it.each(["stefania", "giuseppe"])("tab %s (sospeso) redistribuisce al pool Pisa", (code) => {
+    const r = qz9ComputeRouteForSource(code, agentMap);
     expect(r.mode).toBe("move");
     if (r.mode !== "move") return;
     expect(r.routeZone).toBe("pisa");
-    expect(r.destPoolCodes).not.toContain("stefania");
+    expect(r.destPoolCodes).not.toContain(code);
     expect(r.destPoolCodes).toContain("marco");
     expect(r.destPoolCodes).toContain("morgan");
   });

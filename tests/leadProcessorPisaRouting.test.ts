@@ -184,7 +184,6 @@ describe("processInboundEmail AG-PISA routing", () => {
       "DAVIDE",
       "EROS",
       "SAMUELE",
-      "GIUSEPPE",
       "TOMMASO",
       "MATTIA",
       "MARCO",
@@ -412,7 +411,6 @@ describe("processInboundEmail AG-PISA routing", () => {
       "DAVIDE",
       "EROS",
       "SAMUELE",
-      "GIUSEPPE",
       "TOMMASO",
       "MATTIA",
       "MARCO",
@@ -421,6 +419,7 @@ describe("processInboundEmail AG-PISA routing", () => {
       "LAZZERI",
       "ANDREA",
       "YASSINE",
+      "MASSIMO",
     ]);
     expect(appended.map((row) => row.sheetTitle)).not.toContain("ELISABETTA");
     expect(appended.map((row) => row.sheetTitle)).not.toContain("FAUSTO");

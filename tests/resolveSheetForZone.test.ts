@@ -79,6 +79,12 @@ describe("resolveSheetForZone", () => {
     });
     expect(r.sheetTitle).toBe("DAVIDE");
     expect(r.fallback).toBe(false);
+
+    const calci = resolveSheetForZone("Capoluogo", capRules, "sid", "DefaultTab", {
+      city: "Calci",
+    });
+    expect(calci.sheetTitle).toBe("AG-PISA");
+    expect(calci.fallback).toBe(false);
   });
 
   it("disambigua LORENZANA usando city prima di province", () => {

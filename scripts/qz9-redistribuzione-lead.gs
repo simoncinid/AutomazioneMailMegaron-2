@@ -7,13 +7,13 @@
  * 2) qz9InstallTriggerGiornaliero    (una volta)
  *
  * POOL ATTIVI
- * - Pisa:      massimo, davide, eros, samuele, giuseppe, tommaso, mattia, marco, luigi, morgan, lazzeri, andrea, yassine
+ * - Pisa:      massimo, davide, eros, samuele, tommaso, mattia, marco, luigi, morgan, lazzeri, andrea, yassine
  * - Pontedera: rebecca, elisabetta, antonio
  * - Livorno:   matteo, viviana, massimiliano, guido, lisa
  * - Lucca:     alfredo, mary
  *
  * FERIE / SOSPESI (tab sorgente restano attivi; lead nuovi non vanno a loro)
- * - Pisa:      stefania (CISANELLO e PIAGGE → pool Pisa nel backend)
+ * - Pisa:      stefania e giuseppe (zone → pool Pisa nel backend)
  * - Pontedera: luis, fausto (zone → AG-PONTEDERA nel backend)
  *
  * LAZZERI: zone dirette RIGLIONE / ORATOIO / PUTIGNANO + pool random Pisa
@@ -78,7 +78,7 @@ const qz9PoolsByZone = {
   pontedera: ["rebecca", "elisabetta", "antonio"],
   livorno: ["matteo", "viviana", "massimiliano", "guido", "lisa"],
   lucca: ["alfredo", "mary", "giovanni"],
-  pisa: ["massimo", "davide", "eros", "samuele", "giuseppe", "tommaso", "mattia", "marco", "luigi", "morgan", "lazzeri", "andrea", "yassine"],
+  pisa: ["massimo", "davide", "eros", "samuele", "tommaso", "mattia", "marco", "luigi", "morgan", "lazzeri", "andrea", "yassine"],
   viareggio: [],
 };
 
@@ -101,7 +101,6 @@ const qz9AgentOwnerZoneByCode = {
   davide: "pisa",
   eros: "pisa",
   samuele: "pisa",
-  giuseppe: "pisa",
   tommaso: "pisa",
   mattia: "pisa",
   marco: "pisa",
@@ -124,6 +123,7 @@ const qz9AgentOwnerZoneByCode = {
 const qz9SuspendedAgentOwnerZone = {
   // Pisa — sospesi (fuori pool; tab ancora sorgente per drenare "Da Chiamare")
   stefania: "pisa",
+  giuseppe: "pisa",
   // Pontedera / Lucca — sospesi
   luis: "pontedera",
   fausto: "pontedera",
@@ -153,7 +153,6 @@ const qz9AgentTabByCode = {
   davide: "DAVIDE",
   eros: "EROS",
   samuele: "SAMUELE",
-  giuseppe: "GIUSEPPE",
   tommaso: "TOMMASO",
   mattia: "MATTIA",
   marco: "MARCO",
@@ -164,6 +163,7 @@ const qz9AgentTabByCode = {
   yassine: "YASSINE",
 
   // Sospesi (tab sorgente)
+  giuseppe: "GIUSEPPE",
   stefania: "STEFANIA",
   luis: "LUIS",
   giovanni: "GIOVANNI",
