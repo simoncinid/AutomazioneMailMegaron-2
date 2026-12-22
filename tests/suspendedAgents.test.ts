@@ -13,7 +13,7 @@ describe("suspendedAgents", () => {
   it("elenca tutti gli agenti in ferie attesi", () => {
     expect([...SUSPENDED_PISA_AGENT_CODES]).toEqual(["stefania", "giuseppe"]);
     expect([...SUSPENDED_PONTEDERA_AGENT_CODES]).toEqual(["luis", "fausto"]);
-    expect([...SUSPENDED_LUCCA_AGENT_CODES]).toEqual([]);
+    expect([...SUSPENDED_LUCCA_AGENT_CODES]).toEqual(["alfredo"]);
   });
 
   it("riconosce i tab agente indipendentemente dal case", () => {

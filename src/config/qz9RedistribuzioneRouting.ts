@@ -28,7 +28,7 @@ export const QZ9_KEEP_AGENCY_SHEETS = new Set(["AG-PISA", "AG-LUCCA", "AG-VIAREG
 export const QZ9_POOLS_BY_ZONE: Record<string, string[]> = {
   pontedera: ["rebecca", "elisabetta", "antonio"],
   livorno: ["matteo", "viviana", "massimiliano", "guido", "lisa"],
-  lucca: ["alfredo", "mary", "giovanni"],
+  lucca: ["mary", "giovanni"],
   pisa: [
     "massimo",
     "davide",
@@ -52,7 +52,6 @@ export const QZ9_AGENT_OWNER_ZONE_BY_CODE: Record<string, string> = {
   massimiliano: "livorno",
   guido: "livorno",
   lisa: "livorno",
-  alfredo: "lucca",
   mary: "lucca",
   giovanni: "lucca",
   massimo: "pisa",
@@ -78,6 +77,7 @@ export const QZ9_SUSPENDED_AGENT_OWNER_ZONE: Record<string, string> = {
   giuseppe: "pisa",
   luis: "pontedera",
   fausto: "pontedera",
+  alfredo: "lucca",
 };
 
 /** Nome tab Google Sheet esatto (tutti MAIUSCOLI). I codici restano minuscoli. */

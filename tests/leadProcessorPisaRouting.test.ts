@@ -457,10 +457,10 @@ describe("processInboundEmail AG-PISA routing", () => {
     }
 
     expect(appended.map((row) => row.sheetTitle)).toEqual([
-      "ALFREDO",
       "MARY",
       "GIOVANNI",
-      "ALFREDO",
+      "MARY",
+      "GIOVANNI",
       "MARY",
       "GIOVANNI",
     ]);
@@ -651,7 +651,7 @@ describe("processInboundEmail AG-PISA routing", () => {
         ...buildListing(id),
         city: "Lucca",
         province: "Lucca",
-        zone: "BALBANO",
+        zone: id.endsWith("-1") ? "ARSINA" : "BALBANO",
       })),
     } as unknown as ListingRepository;
 
@@ -672,10 +672,10 @@ describe("processInboundEmail AG-PISA routing", () => {
     }
 
     expect(appended.map((row) => row.sheetTitle)).toEqual([
-      "ALFREDO",
       "MARY",
       "GIOVANNI",
-      "ALFREDO",
+      "MARY",
+      "GIOVANNI",
       "MARY",
       "GIOVANNI",
     ]);
@@ -725,7 +725,7 @@ describe("processInboundEmail AG-PISA routing", () => {
 
     expect(appended).toHaveLength(1);
     expect(appended[0]?.listingId).toBe("2022lu034");
-    expect(["ALFREDO", "MARY"]).toContain(appended[0]?.sheetTitle);
+    expect(["MARY", "GIOVANNI"]).toContain(appended[0]?.sheetTitle);
     expect(noIdRows).toHaveLength(0);
   });
 

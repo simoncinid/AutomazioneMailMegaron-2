@@ -10,11 +10,12 @@
  * - Pisa:      massimo, davide, eros, samuele, tommaso, mattia, marco, luigi, morgan, lazzeri, andrea, yassine
  * - Pontedera: rebecca, elisabetta, antonio
  * - Livorno:   matteo, viviana, massimiliano, guido, lisa
- * - Lucca:     alfredo, mary
+ * - Lucca:     mary, giovanni
  *
  * FERIE / SOSPESI (tab sorgente restano attivi; lead nuovi non vanno a loro)
  * - Pisa:      stefania e giuseppe (zone → pool Pisa nel backend)
  * - Pontedera: luis, fausto (zone → AG-PONTEDERA nel backend)
+ * - Lucca:     alfredo (zone → AG-LUCCA nel backend)
  *
  * LAZZERI: zone dirette RIGLIONE / ORATOIO / PUTIGNANO + pool random Pisa
  *
@@ -77,7 +78,7 @@ const qz9KeepAgencySheets = new Set(["AG-PISA", "AG-LUCCA", "AG-VIAREGGIO"]);
 const qz9PoolsByZone = {
   pontedera: ["rebecca", "elisabetta", "antonio"],
   livorno: ["matteo", "viviana", "massimiliano", "guido", "lisa"],
-  lucca: ["alfredo", "mary", "giovanni"],
+  lucca: ["mary", "giovanni"],
   pisa: ["massimo", "davide", "eros", "samuele", "tommaso", "mattia", "marco", "luigi", "morgan", "lazzeri", "andrea", "yassine"],
   viareggio: [],
 };
@@ -92,7 +93,6 @@ const qz9AgentOwnerZoneByCode = {
   lisa: "livorno", // nel pool AG-LIVORNO; Venezia/Pontino restano assegnazione diretta
 
   // Lucca
-  alfredo: "lucca",
   mary: "lucca",
   giovanni: "lucca",
 
@@ -127,6 +127,7 @@ const qz9SuspendedAgentOwnerZone = {
   // Pontedera / Lucca — sospesi
   luis: "pontedera",
   fausto: "pontedera",
+  alfredo: "lucca",
 };
 
 // Mappa codice agente -> nome tab reale nel file (tutti MAIUSCOLI).
@@ -145,7 +146,6 @@ const qz9AgentTabByCode = {
   lisa: "LISA",
 
   // Lucca — attivi
-  alfredo: "ALFREDO",
   mary: "MARY",
 
   // Pisa — attivi
@@ -163,6 +163,7 @@ const qz9AgentTabByCode = {
   yassine: "YASSINE",
 
   // Sospesi (tab sorgente)
+  alfredo: "ALFREDO",
   giuseppe: "GIUSEPPE",
   stefania: "STEFANIA",
   luis: "LUIS",

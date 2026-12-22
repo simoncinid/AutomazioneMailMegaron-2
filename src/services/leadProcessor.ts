@@ -62,7 +62,6 @@ const PISA_AGENT_SHEETS = [
   "YASSINE",
 ] as const;
 const LUCCA_VIAREGGIO_AGENT_SHEETS = [
-  "ALFREDO",
   "MARY",
   "GIOVANNI",
 ] as const;
