@@ -8,13 +8,13 @@
  *
  * POOL ATTIVI
  * - Pisa:      massimo, davide, eros, samuele, tommaso, mattia, marco, luigi, morgan, lazzeri, andrea, yassine
- * - Pontedera: rebecca, elisabetta, antonio
+ * - Pontedera: rebecca, antonio
  * - Livorno:   matteo, viviana, massimiliano, guido, lisa
  * - Lucca:     mary, giovanni
  *
  * FERIE / SOSPESI (tab sorgente restano attivi; lead nuovi non vanno a loro)
  * - Pisa:      stefania e giuseppe (zone → pool Pisa nel backend)
- * - Pontedera: luis, fausto (zone → AG-PONTEDERA nel backend)
+ * - Pontedera: luis, fausto, elisabetta (zone → AG-PONTEDERA nel backend)
  * - Lucca:     alfredo (zone → AG-LUCCA nel backend)
  *
  * LAZZERI: zone dirette RIGLIONE / ORATOIO / PUTIGNANO + pool random Pisa
@@ -76,7 +76,7 @@ const qz9KeepAgencySheets = new Set(["AG-PISA", "AG-LUCCA", "AG-VIAREGGIO"]);
  * + togliere da qz9SuspendedAgentOwnerZone. V. header e suspendedAgents.ts.
  */
 const qz9PoolsByZone = {
-  pontedera: ["rebecca", "elisabetta", "antonio"],
+  pontedera: ["rebecca", "antonio"],
   livorno: ["matteo", "viviana", "massimiliano", "guido", "lisa"],
   lucca: ["mary", "giovanni"],
   pisa: ["massimo", "davide", "eros", "samuele", "tommaso", "mattia", "marco", "luigi", "morgan", "lazzeri", "andrea", "yassine"],
@@ -112,7 +112,6 @@ const qz9AgentOwnerZoneByCode = {
 
   // Pontedera — attivi
   rebecca: "pontedera",
-  elisabetta: "pontedera",
   antonio: "pontedera",
 };
 
@@ -127,6 +126,7 @@ const qz9SuspendedAgentOwnerZone = {
   // Pontedera / Lucca — sospesi
   luis: "pontedera",
   fausto: "pontedera",
+  elisabetta: "pontedera",
   alfredo: "lucca",
 };
 
@@ -135,7 +135,6 @@ const qz9AgentTabByCode = {
   // Pontedera — attivi
   rebecca: "REBECCA",
   fausto: "FAUSTO",
-  elisabetta: "ELISABETTA",
   antonio: "ANTONIO",
 
   // Livorno
@@ -163,6 +162,7 @@ const qz9AgentTabByCode = {
   yassine: "YASSINE",
 
   // Sospesi (tab sorgente)
+  elisabetta: "ELISABETTA",
   alfredo: "ALFREDO",
   giuseppe: "GIUSEPPE",
   stefania: "STEFANIA",

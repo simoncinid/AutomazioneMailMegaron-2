@@ -60,7 +60,7 @@ function buildListing(): GestimListingRow {
 }
 
 describe("riattivazione contatto: zona dal nuovo annuncio", () => {
-  it.each(["elisabetta", "fausto"])("usa la zona del nuovo annuncio per un contatto già assegnato a %s", async (sheetTitle) => {
+  it.each(["rebecca", "fausto", "elisabetta"])("usa la zona del nuovo annuncio per un contatto già assegnato a %s", async (sheetTitle) => {
     const { processInboundEmail } = await import("../src/services/leadProcessor.js");
     const appended: LeadRowPayload[] = [];
     const reactivations: ReactivationPayload[] = [];
@@ -120,10 +120,10 @@ describe("riattivazione contatto: zona dal nuovo annuncio", () => {
       new Date("2026-09-08T07:00:00Z"),
     );
 
-    if (sheetTitle === "fausto") {
+    if (sheetTitle !== "rebecca") {
       expect(reactivations).toHaveLength(0);
       expect(appended).toHaveLength(1);
-      expect(["REBECCA", "ELISABETTA", "ANTONIO"]).toContain(appended[0]?.sheetTitle);
+      expect(["REBECCA", "ANTONIO"]).toContain(appended[0]?.sheetTitle);
       return;
     }
 

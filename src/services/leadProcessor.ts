@@ -69,7 +69,6 @@ const LUCCA_VIAREGGIO_AGENT_SHEETS = [
 const PONTEDERA_AGENT_SHEETS = [
   // "LUIS", // FERIE LUIS → v. src/config/suspendedAgents.ts
   "REBECCA",
-  "ELISABETTA",
   "ANTONIO",
 ] as const;
 const LIVORNO_AGENT_SHEETS = [

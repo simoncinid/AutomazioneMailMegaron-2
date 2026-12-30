@@ -336,7 +336,7 @@ describe("processInboundEmail AG-PISA routing", () => {
     expect(appended[0]?.sheetTitle).toBe("MASSIMO");
   });
 
-  it("assegna CENTRO Pontedera a ELISABETTA (diretta)", async () => {
+  it("assegna CENTRO Pontedera al pool anche con una regola per Elisabetta", async () => {
     const { processInboundEmail } = await import("../src/services/leadProcessor.js");
     const appended: LeadRowPayload[] = [];
     const sheets = {
@@ -375,7 +375,7 @@ describe("processInboundEmail AG-PISA routing", () => {
     );
 
     expect(appended).toHaveLength(1);
-    expect(appended[0]?.sheetTitle).toBe("ELISABETTA");
+    expect(appended[0]?.sheetTitle).toBe("REBECCA");
   });
 
   it("assegna AG-PISA solo agli agenti del pool Pisa", async () => {
